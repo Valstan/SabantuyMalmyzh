@@ -6,7 +6,7 @@
 > Постоянные дома для остального: решения → [`docs/adr/`](adr/), отложенное → [`PENDING_FOLLOWUPS.md`](PENDING_FOLLOWUPS.md), правила → [`../AGENTS.md`](../AGENTS.md), эксплуатация → [`docs/ops/`](ops/), переписка с мозгом → [`../mailbox/`](../mailbox/).
 > Если `Updated:` старше 14 дней — не доверять слепо.
 
-**Updated:** 2026-11-30 · **Branch:** chore/karman-202 (PR с промтом КАРМАНА #202)
+**Updated:** 2026-11-30 · **Branch:** chore/karman-202 · **PR:** #414 (промт КАРМАНА #202, гейт зелёный, ждёт мержа владельцем)
 
 ---
 
