@@ -21,7 +21,7 @@
 **Сайт фестиваля «Сабантуй в Малмыже»** — пересборка с WordPress на свой стек. Живёт в проде:
 публичный сайт, фотостена, UGC-лента, викторина, розыгрыш, программа, карта, новости.
 
-Единое приложение: **Next.js 15.5.24 (App Router) + Payload CMS 3.90.1 + PostgreSQL**,
+Единое приложение: **Next.js 15.5.28 (App Router) + Payload CMS 3.90.1 + PostgreSQL**,
 TypeScript, pnpm 10 через corepack. Приложение живёт в `web/`, команды — из `web/`
 (`corepack pnpm -C web <script>`). Деплой — systemd + nginx + GitHub Actions на Ubuntu 24.04.
 
@@ -112,6 +112,9 @@ TypeScript, pnpm 10 через corepack. Приложение живёт в `web
 - Пересчёт счётчиков: `recountViews.ts`, `recountReactionLikes.ts`, `recountComments.ts`, `recountBattle.ts`.
 - Модерация и валидация: `applyContentReport.ts`, `approveVkCandidate.ts`, `validateQuizQuestion.ts`, `confirmSubscription.ts`, `enforceRegistrationOpen.ts`, `enforceRaffleOpen.ts`, `drawRaffleWinner.ts`, `populatePublishedAt.ts`.
 - Служебные метки: `stampIpHash.ts`, `stampSubmissionMeta.ts`, `ugcHelpers.ts`.
+- Защита привилегированных полей: `stripPrivilegedFields.ts` (G194) — стрижёт служебные
+  поля UGC **по источнику запроса** (`local` — наш код, не трогаем; `REST`/`GraphQL` от
+  не-персонала — стрижём), плюс тест `stripPrivilegedFields.test.ts` на 7 кейсов.
 - Уведомления: `notifyOrganizer.ts` (письмо организатору о заявке), `notifyPush.ts`.
 - ISR-ревалидация: `revalidateEvent.ts`, `revalidateGallery.ts`, `revalidateFotostena.ts`, `revalidateNews.ts`, `revalidateQuiz.ts`, `revalidatePageDoc.ts`, `revalidateFestivalMap.ts`, `revalidateLiveStream.ts`, `revalidateSiteContent.ts` — общий безопасный вызов в `web/src/lib/safeRevalidate.ts`.
 
@@ -134,7 +137,7 @@ TypeScript, pnpm 10 через corepack. Приложение живёт в `web
 - `_views/` — экраны: `HomeView.tsx`, `EventView.tsx`, `LentaView.tsx`, `GalleryView.tsx`, `AlbumView.tsx`, `FotostenaView.tsx`, `FotobitvaStatsView.tsx`, `MapView.tsx`, `MediatekaView.tsx`, `NewsView.tsx`, `NewsPostView.tsx`, `EfirView.tsx`, `OtschetView.tsx`, `PageView.tsx`, `QuizView.tsx`, `GamesHubView.tsx`, `CreditsView.tsx`.
 - `components/` — клиентские компоненты (лента, лайтбуки, опросы, подписка, VK-вход, шапка/подвал, аналитика). Точечный состав — в каталоге `web/src/app/(frontend)/components/`.
 - `components/edit/` — онсайт-редактирование содержимого.
-- Стили и каркас: `layout.tsx`, `globals.css`, `tokens.css` (палитра), `patterns.css` (SVG-узоры), `festive.css`, `ScheduleList.tsx`, `not-found.tsx`.
+- Стили и каркас: `layout.tsx`, `globals.css`, `tokens.css` (палитра), `patterns.css` (SVG-узоры), `festive.css`, `fonts.css` (шрифты самохостятся: `next/font/google` убран, `.woff2` лежат в `web/public/fonts/`), `ScheduleList.tsx`, `not-found.tsx`.
 
 ### 3.8. Машинный контур — `web/src/app/`
 

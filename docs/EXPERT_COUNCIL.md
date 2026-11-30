@@ -108,7 +108,7 @@
 Программист **супер-программист проекта**: он знает стек и лучшие скиллы проекта. Ему
 передаются:
 
-- **Стек проекта:** Next.js 15.5.24 (App Router) + Payload CMS 3.90.1 + PostgreSQL,
+- **Стек проекта:** Next.js 15.5.28 (App Router) + Payload CMS 3.90.1 + PostgreSQL,
   TypeScript (strict), pnpm 10 через corepack, vitest, lexical, `@payloadcms/storage-s3`.
 - **Скиллы проекта (не общие советы):** `corepack pnpm -C web typecheck`, `lint`
   (с `--max-warnings 0`), `test` (vitest), `build`, `generate:types`, `generate:importmap`,
