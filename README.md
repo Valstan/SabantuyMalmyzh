@@ -22,8 +22,11 @@ corepack pnpm -C web dev            # http://localhost:3000  ·  админка 
 | Путь | Что |
 |---|---|
 | [`web/`](web/) | Next + Payload приложение (коллекции, фронт, админка) |
-| [`docs/`](docs/) | `SESSION_HANDOFF.md`, ADR (`docs/adr/`) |
+| [`docs/`](docs/) | `SESSION_HANDOFF.md`, ADR (`docs/adr/`), **линза проекта** (`docs/PROJECT_LENS.md`), **реестр экспертов** (`docs/EXPERT_COUNCIL.md`), разборы (`docs/notes/`) |
 | [`mailbox/`](mailbox/) | Исходящая почта в meta-репо `brain_matrica` (asymmetric scheme) |
 | [`AGENTS.md`](AGENTS.md) | **Канон для любого AI-агента**: mailbox-check, правила, карта репо (ADR-0011). `CLAUDE.md`/`GEMINI.md` — тонкие адаптеры к нему |
+
+**Пять минут новой сессии:** `AGENTS.md` → [`docs/PROJECT_LENS.md`](docs/PROJECT_LENS.md) →
+[`docs/EXPERT_COUNCIL.md`](docs/EXPERT_COUNCIL.md) → [`docs/SESSION_HANDOFF.md`](docs/SESSION_HANDOFF.md).
 
 Управление, план и стратегия — в meta-репо [`../brain_matrica/`](../brain_matrica/) (read-only для этого проекта).
